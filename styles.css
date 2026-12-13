@@ -92,6 +92,20 @@ p {
     text-transform: uppercase;
 }
 
+.stickers:hover,
+.stickers:active,
+.stickers:focus {
+    .sticker-1 {
+        bottom: 80px;
+        right: 120px;
+    }
+
+    .sticker-2 {
+        bottom: 120px;
+        right: 20px;
+    }
+}
+
 .sticker-2,
 .sticker-1 {
     position: absolute;
@@ -106,6 +120,7 @@ p {
     align-items: center;
     box-shadow: 5px 5px 10px black;
     text-transform: uppercase;
+    transition: all 0.2s ease-in-out;
 }
 
 .bottom-banner {
@@ -184,6 +199,11 @@ p {
     border-radius: 15px;
     object-fit: cover;
     margin-bottom: 0.7rem;
+    transition: 0.2s ease-in-out;
+}
+
+.cropfoto:hover {
+    transform: scale(1.02);
 }
 
 .fotoingrid {
@@ -280,12 +300,5 @@ p {
     font-size: 0.8rem;
     text-align: left;
     font-weight: 100;
-}
-
-.ervaring-inhoud p::before {
-    content: open-quote;
-}
-
-.ervaring-inhoud p::after {
-    content: close-quote;
+    margin-bottom: 5px;
 }
