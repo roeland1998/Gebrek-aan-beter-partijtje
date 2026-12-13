@@ -4,26 +4,33 @@
 }
 
 :root {
-    --primary-color: #f5f5f5;
-    --secondary-color: #333;
+    --Rood: crimson;
+    --Wit: blanchedalmond;
+    --Paars: mediumpurple;
     font-family: "Bricolage Grotesque", sans-serif;
     font-optical-sizing: auto;
     font-weight: 600;
     font-style: normal;
+    color: var(--Wit);
 }
 
 header {
     width: 100%;
     height: 100vh;
     margin: 0;
-    background-image: url('https://roeland1998.github.io/Gebrek-aan-beter-partijtje/img/IMG_0946_kopie.JPG');
+    background-image: url('https://roeland1998.github.io/Gebrek-aan-beter-partijtje/img/IMG_0946 kopie.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: top center;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 1165px) {
     header {
-        background-image: url('https://roeland1998.github.io/Gebrek-aan-beter-partijtje/img/IMG_0946.JPG');
+        background-position: center;
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: center;
     }
 }
 
@@ -34,14 +41,201 @@ header {
     padding-left: 100px;
     padding-right: 100px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-content: center;
+    max-width: 300px;
+    gap: 20px;
+    z-index: 1;
 }
 
 h1 {
-    color: var(--primary-color);
+    color: var(--Rood);
     font-size: 4rem;
     line-height: 0.8;
     padding: 50px auto;
     text-align: center;
-    max-width: 300px;
+}
+
+h2 {
+    color: var(--Rood);
+}
+
+h2,
+p {
+    line-height: 1.2;
+    text-align: center;
+}
+
+.sticker-1 {
+    bottom: 90px;
+    right: 90px;
+    background-color: var(--Rood);
+    z-index: 1;
+    display: flex;
+}
+
+.sticker-2 {
+    bottom: 100px;
+    right: 35px;
+    background-color: var(--Paars);
+    z-index: 2;
+}
+
+.area {
+    font-family: "area-extended", sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    text-transform: uppercase;
+}
+
+.sticker-2,
+.sticker-1 {
+    position: absolute;
+    height: 100px;
+    width: 100px;
+    color: var(--Wit);
+    padding: 10px;
+    border-radius: 100%;
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 5px 5px 10px black;
+    text-transform: uppercase;
+}
+
+.bottom-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6%;
+    min-height: 32px;
+    box-sizing: border-box;
+    padding: 10px 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background-color: var(--Wit);
+    color: var(--Rood);
+    font-size: 0.85rem;
+    border-radius: 10px 10px 0 0;
+}
+
+.marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee span {
+    white-space: nowrap;
+    padding-right: 0.35em;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* foto's */
+
+.planning {
+    width: 100%;
+    padding-block: 40px;
+    margin-top: -40px;
+}
+
+.carousel-viewport {
+    overflow-x: clip;
+    width: 100%;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    padding-left: 24px;
+    padding-right: 24px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.tekst-card {
+    text-align: center;
+}
+
+.tekst-card h3 {
+    margin-top: 8px;
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+.tekst-card p {
+    font-weight: 700;
+}
+
+.card {
+    flex: 0 0 340px;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    color: #ead85b;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.card> :not(.card-bg) {
+    position: relative;
+    z-index: 2;
+}
+
+.controls-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-inline: 24px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    color: #ead85b;
+    background-color: #181c35;
+}
+
+.btn:disabled {
+    background-color: #181c3580;
 }
