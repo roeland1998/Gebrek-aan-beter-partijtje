@@ -151,11 +151,9 @@ p {
 /* foto's */
 
 .foto {
-    margin-top: -6%;
     width: calc(100% - 20px);
     padding: 10px 10px 50px 10px;
     background-color: var(--Wit);
-    border-radius: 10px 10px 0 0;
 }
 
 .foto-tekst {
@@ -194,32 +192,24 @@ p {
     overflow: hidden;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1165px) {
     .gallery-grid {
         column-count: 2;
     }
+}
 
-    .filter-buttons {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        max-width: 500px;
-
-        .filter-btn {
-            font-size: 0.9rem;
-            padding: 0.9rem 1.9rem;
-        }
+@media (max-width: 768px) {
+    .gallery-grid {
+        column-count: 1;
     }
 }
 
 /* ervaringen */
 
 .ervaringen {
-    margin-top: -6%;
     width: calc(100% - 20px);
     padding: 10px 10px 50px 10px;
     background-color: var(--Rood);
-    border-radius: 10px 10px 0 0;
 }
 
 .ervaringen h2 {
@@ -228,10 +218,25 @@ p {
 }
 
 .ervaring-boxes {
+    display: grid;
+    break-inside: avoid;
+    grid-template-columns: 33% 33% 33%;
     gap: 10px;
     width: 100%;
     box-sizing: border-box;
     padding: 0px 10px 0 10px;
+}
+
+@media (max-width: 1165px) {
+    .ervaring-boxes {
+        grid-template-columns: 50% 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .ervaring-boxes {
+        grid-template-columns: 100%;
+    }
 }
 
 .ervaring-inhoud {
@@ -243,13 +248,28 @@ p {
     background-color: var(--Wit);
     padding: 30px;
     text-align: left;
-    gap: 10px;
-    margin: 10px 0;
+    gap: 20px;
     border-radius: 10px;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.ervaring-inhoud:hover,
+.ervaring-inhoud:focus,
+.ervaring-inhoud:active {
+    background-color: var(--Paars);
+    color: var(--Wit);
 }
 
 .jaartal {
     font-weight: 100;
+}
+
+.ervaring-foto {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
 }
 
 .ervaring-inhoud h3 {
@@ -257,6 +277,15 @@ p {
 }
 
 .ervaring-inhoud p {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     text-align: left;
+    font-weight: 100;
+}
+
+.ervaring-inhoud p::before {
+    content: open-quote;
+}
+
+.ervaring-inhoud p::after {
+    content: close-quote;
 }
