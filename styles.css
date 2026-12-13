@@ -11,7 +11,11 @@
     font-optical-sizing: auto;
     font-weight: 600;
     font-style: normal;
-    color: var(--Wit);
+    background-color: var(--Rood);
+}
+
+body {
+    padding-bottom: 10vh;
 }
 
 header {
@@ -119,7 +123,8 @@ p {
     background-color: var(--Wit);
     color: var(--Rood);
     font-size: 0.85rem;
-    border-radius: 10px 10px 0 0;
+    z-index: 10;
+    box-shadow: 0px -5px 10px rgba(0, 0, 0, 0.2);
 }
 
 .marquee {
@@ -145,97 +150,113 @@ p {
 
 /* foto's */
 
-.planning {
+.foto {
+    margin-top: -6%;
+    width: calc(100% - 20px);
+    padding: 10px 10px 50px 10px;
+    background-color: var(--Wit);
+    border-radius: 10px 10px 0 0;
+}
+
+.foto-tekst {
+    padding: 20px 0;
+}
+
+.gallery-grid {
+    column-count: 3;
+    gap: 10px;
     width: 100%;
-    padding-block: 40px;
-    margin-top: -40px;
+    box-sizing: border-box;
+    padding: 0 10px 0 10px;
 }
 
-.carousel-viewport {
-    overflow-x: clip;
+.grid {
     width: 100%;
-}
-
-.carousel-track {
-    display: flex;
-    gap: 20px;
-    padding-left: 24px;
-    padding-right: 24px;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-
-.tekst-card {
-    text-align: center;
-}
-
-.tekst-card h3 {
-    margin-top: 8px;
-    font-size: 1.75rem;
-    line-height: 1.2;
-}
-
-.tekst-card p {
-    font-weight: 700;
-}
-
-.card {
-    flex: 0 0 340px;
-    aspect-ratio: 3 / 4;
+    height: auto;
+    display: block;
     border-radius: 12px;
-    padding: 20px;
+}
+
+.cropfoto {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    color: #ead85b;
-    position: relative;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    object-fit: cover;
+    margin-bottom: 0.7rem;
+}
+
+.fotoingrid {
+    width: auto;
+    height: 100%;
     overflow: hidden;
 }
 
-.card-bg {
-    position: absolute;
-    inset: 0;
+@media (max-width: 768px) {
+    .gallery-grid {
+        column-count: 2;
+    }
+
+    .filter-buttons {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        max-width: 500px;
+
+        .filter-btn {
+            font-size: 0.9rem;
+            padding: 0.9rem 1.9rem;
+        }
+    }
+}
+
+/* ervaringen */
+
+.ervaringen {
+    margin-top: -6%;
+    width: calc(100% - 20px);
+    padding: 10px 10px 50px 10px;
+    background-color: var(--Rood);
+    border-radius: 10px 10px 0 0;
+}
+
+.ervaringen h2 {
+    padding: 20px 0;
+    color: var(--Wit);
+}
+
+.ervaring-boxes {
+    gap: 10px;
     width: 100%;
-    height: auto;
-    object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
+    box-sizing: border-box;
+    padding: 0px 10px 0 10px;
 }
 
-.card> :not(.card-bg) {
-    position: relative;
-    z-index: 2;
+.ervaring-inhoud {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    column-count: 2;
+    align-content: center;
+    max-width: 100%;
+    background-color: var(--Wit);
+    padding: 30px;
+    text-align: left;
+    gap: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
 }
 
-.controls-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
+.jaartal {
+    font-weight: 100;
 }
 
-.controls {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 24px;
-    padding-inline: 24px;
+.ervaring-inhoud h3 {
+    margin-bottom: 10px;
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    line-height: 1;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    cursor: pointer;
-    color: #ead85b;
-    background-color: #181c35;
-}
-
-.btn:disabled {
-    background-color: #181c3580;
+.ervaring-inhoud p {
+    font-size: 0.75rem;
+    text-align: left;
 }
