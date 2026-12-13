@@ -219,6 +219,11 @@ p {
     .gallery-grid {
         column-count: 2;
     }
+
+    .header-content {
+        display: flex;
+        margin: auto;
+    }
 }
 
 @media (max-width: 768px) {
