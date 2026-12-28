@@ -14,7 +14,7 @@
     background-color: var(--Rood);
 }
 
-body {
+.padding-bottom {
     padding-bottom: 10vh;
 }
 
