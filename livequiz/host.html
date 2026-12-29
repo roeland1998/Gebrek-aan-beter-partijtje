@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quiz presenteren</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/livequiz/live.css">
+    <script src="/livequiz/host.js" defer></script>
+</head>
+<body class="host">
+    <iframe id="presentation" title="Quizpresentatie"></iframe>
+    <details class="host-menu" id="host-menu">
+        <summary>LIVE <span id="host-status" aria-live="polite">Verbinden…</span></summary>
+        <div class="host-menu-content">
+            <p>Laat je vrienden op dezelfde wifi deze link openen:</p>
+            <p id="join-url" class="join-url">Link ophalen…</p>
+            <button type="button" class="stop-button" id="stop-quiz">Quiz stoppen</button>
+        </div>
+    </details>
+    <aside id="join-card" class="join-card" aria-label="Deelnemen aan de quiz" hidden>
+        <p class="join-kicker">DOE MEE!</p>
+        <h1>Scan &amp; speel mee.</h1>
+        <p id="qr-status" class="qr-status" role="status" hidden></p>
+        <div id="qr-frame" class="qr-frame" hidden>
+            <img id="join-qr" alt="Scan deze QR-code om mee te doen">
+        </div>
+    </aside>
+    <section id="result-slide" class="result-slide theme-rode" tabindex="-1" aria-label="Uitslag" hidden>
+        <div id="host-content" class="result-content"></div>
+        <p id="slide-hint" class="slide-hint"></p>
+    </section>
+    <p id="host-error" class="host-error" role="alert" hidden></p>
+</body>
+</html>

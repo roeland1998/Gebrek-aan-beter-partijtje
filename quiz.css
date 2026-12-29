@@ -2,12 +2,83 @@
     margin: 0;
 }
 
+.wit {
+    color: var(--Wit);
+}
+
+.align-left {
+    left: 4rem;
+    max-width: 400px;
+    padding-left: 50px;
+    text-align: center;
+}
+
+.align-left h1 {
+    margin-bottom: 1rem;
+}
+
+.opening {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    background-image: url('https://roeland1998.github.io/Gebrek-aan-beter-partijtje/img/IMG_0946 kopie.jpg');
+    background-size: cover;
+    background-position: top center;
+    align-items: flex-start;
+}
+
+ol.regular {
+    list-style-type: decimal;
+}
+
 ol {
     list-style-type: upper-alpha;
-    color: var(--Wit);
     text-align: left;
-    font-size: 1.75rem;
+    font-size: 2.2rem;
     font-weight: 100;
+    margin-top: 1rem;
+    color: var(--Wit);
+}
+
+ol.horizontaal {
+    padding-top: 1rem;
+    display: flex;
+    column-gap: 80px;
+    flex-wrap: wrap;
+    max-width: 80%;
+    justify-content: center;
+    line-height: 3rem;
+}
+
+.italic {
+    font-style: italic;
+    font-size: 2.5rem;
+    margin-top: 1rem;
+}
+
+audio {
+    margin-top: 30px;
+}
+
+audio::-webkit-media-controls-enclosure {
+    background-color: var(--Rood);
+}
+
+audio::-webkit-media-controls-current-time-display,
+audio::-webkit-media-controls-time-remaining-display,
+audio::-webkit-media-controls-timeline {
+    color: var(--Wit);
+    text-shadow: none;
+}
+
+audio::-webkit-media-controls-play-button,
+audio::-webkit-media-controls-timeline,
+audio::-webkit-media-controls-mute-button {
+    filter: invert(87%) sepia(54%) saturate(342%) hue-rotate(305deg) brightness(98%) contrast(124%);
+}
+
+ol.rood {
+    color: var(--Rood);
 }
 
 section {
@@ -33,14 +104,17 @@ img {
     object-fit: cover;
     object-position: center;
     display: block;
+    border: none;
 }
 
 .quiz-h2 {
-    font-size: 2rem;
+    font-size: 3rem;
+    padding-left: 40px;
+    padding-right: 40px;
 }
 
 .quiz-p {
-    font-size: 1rem;
+    font-size: 2rem;
     font-weight: 100;
     margin-bottom: 1rem;
 }
@@ -60,6 +134,7 @@ img {
 
 .witte {
     background-color: var(--Wit);
+    color: var(--Rood);
 }
 
 .paarse {
@@ -78,5 +153,42 @@ img {
     width: 100vw;
     height: 100vh;
     display: grid;
+    place-items: center;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.quiz-tekst {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 2rem 0 6rem;
+}
+
+.quiz-tekst>.quiz-p,
+.quiz-tekst>.quiz-h2 {
+    text-align: left;
+}
+
+.quiz-tekst>.quiz-h2 {
+    padding: 0;
+}
+
+.quiz-tekst>ol {
+    padding-left: 0;
+    list-style-position: inside;
+}
+
+.quiz-fotokader {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.quiz-fotokader img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
 }

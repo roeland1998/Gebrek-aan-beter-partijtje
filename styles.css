@@ -14,10 +14,6 @@
     background-color: var(--Rood);
 }
 
-.padding-bottom {
-    padding-bottom: 10vh;
-}
-
 header {
     width: 100%;
     height: 100vh;
@@ -327,4 +323,29 @@ p {
     text-align: left;
     font-weight: 100;
     margin-bottom: 5px;
+}
+
+.center {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--Wit);
+    color: var(--Rood);
+}
+
+.center h2 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.button-quiz {
+    text-decoration: none;
+    padding: 20px 50px;
+    background-color: var(--Paars);
+    color: var(--Wit);
+    border-radius: 100px;
+    font-size: 2rem;
 }
