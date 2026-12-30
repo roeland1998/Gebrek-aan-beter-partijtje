@@ -192,3 +192,30 @@ img {
     object-fit: cover;
     object-position: top center;
 }
+
+a {
+    text-decoration: none;
+}
+
+li {
+    transition: all 300ms ease-in-out;
+}
+
+li:hover {
+    transform: scale(1.035);
+}
+
+.terugnaarboven {
+    margin-top: 20px;
+    padding: 15px 25px;
+    background-color: var(--Wit);
+    color: var(--Paars);
+    border-radius: 40px;
+    transition: all 300ms ease-in-out;
+}
+
+.terugnaarboven:hover {
+    color: var(--Wit);
+    background-color: var(--Rood);
+    transform: scale(1.1);
+}
