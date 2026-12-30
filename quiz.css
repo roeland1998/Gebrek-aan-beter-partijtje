@@ -6,6 +6,10 @@
     color: var(--Wit);
 }
 
+.niks {
+    text-align: end;
+}
+
 .align-left {
     left: 4rem;
     max-width: 400px;
