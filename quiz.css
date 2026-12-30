@@ -219,3 +219,7 @@ li:hover {
     background-color: var(--Rood);
     transform: scale(1.1);
 }
+
+.opening .terugnaarboven {
+    display: inline-block;
+}

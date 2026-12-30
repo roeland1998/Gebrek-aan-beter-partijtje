@@ -3,6 +3,7 @@ import json
 import sys
 import threading
 import unittest
+from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -16,6 +17,49 @@ class QuizTests(unittest.TestCase):
         self.quiz = Quiz(copy.deepcopy(load_questions(ROOT / "quiz.html")))
         self.alex = self.quiz.join("Alex")
         self.sam = self.quiz.join("Sam")
+
+    def test_question_slides_are_direct_children_in_order(self):
+        class SlideParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.labels = []
+                self.capture = False
+                self.section_parent = None
+                self.question_one_targets = 0
+                self.return_links = 0
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag in ("main", "section", "div"):
+                    if tag == "section":
+                        self.section_parent = self.stack[:]
+                    self.stack.append(tag)
+                if attrs.get("id") == "vraag1":
+                    self.question_one_targets += 1
+                if tag == "a" and attrs.get("href") == "#vraag1":
+                    self.return_links += 1
+                if tag == "p" and "quiz-p" in attrs.get("class", "").split():
+                    self.capture = True
+
+            def handle_data(self, data):
+                if self.capture and data.strip().startswith("Vraag "):
+                    self.labels.append((data.strip(), self.section_parent))
+
+            def handle_endtag(self, tag):
+                if tag == "p":
+                    self.capture = False
+                elif tag in ("main", "section", "div"):
+                    self.stack.pop()
+
+        parser = SlideParser()
+        parser.feed((ROOT / "quiz.html").read_text(encoding="utf-8"))
+        self.assertEqual(
+            parser.labels,
+            [("Vraag {}".format(number), ["main"]) for number in range(1, 27)],
+        )
+        self.assertEqual(parser.question_one_targets, 1)
+        self.assertEqual(parser.return_links, 2)
 
     def test_multiple_choice_closes_and_scores_without_leaking_answers(self):
         self.quiz.activate(1)
